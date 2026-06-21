@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sannl Torunn - Character Sheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="character-container">
+        <header class="character-header">
+            <div class="header-main">
+                <h1>Sannl Torunn</h1>
+                <p class="subtitle">Hill Dwarf | Cleric (War Domain) | Soldier</p>
+            </div>
+            <div class="level-selector">
+                <label for="level-select">Current Level: </label>
+                <select id="level-select">
+                    <option value="1">Level 1</option>
+                    <option value="2">Level 2</option>
+                    <option value="3">Level 3</option>
+                    <option value="4" selected>Level 4</option>
+                    <option value="5">Level 5</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="full-width-xp">
+            <div class="xp-labels">
+                <span class="xp-numeric"><span id="current-xp">0</span> / <span id="next-level-xp">300</span> XP</span>
+                <div class="xp-actions">
+                    <input type="number" id="xp-input" placeholder="0" min="0">
+                    <button id="add-xp-btn" class="btn-add-xp">Add</button>
+                </div>
+            </div>
+    
+            <div class="xp-bar-container">
+                <div id="xp-bar-fill"></div>
+            </div>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-label">STR</span>
+                <span class="stat-score">14</span>
+                <span class="stat-mod">+2</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">DEX</span>
+                <span class="stat-score">8</span>
+                <span class="stat-mod">-1</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">CON</span>
+                <span class="stat-score">15</span>
+                <span class="stat-mod">+2</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">INT</span>
+                <span class="stat-score">10</span>
+                <span class="stat-mod">+0</span>
+            </div>
+            <div class="stat-box dynamic-stat" id="stat-wis">
+                <span class="stat-label">WIS</span>
+                <span class="stat-score" id="wis-score">16</span>
+                <span class="stat-mod" id="wis-mod">+4</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">CHA</span>
+                <span class="stat-score">12</span>
+                <span class="stat-mod">+1</span>
+            </div>
+        </section>
+
+        <div class="vitals-row">
+            <div class="vital-box">
+                <span class="vital-title">Armor Class</span>
+                <span class="vital-value" id="ac-value">16</span>
+            </div>
+            <div class="vital-box">
+                <span class="vital-title">Initiative</span>
+                <span class="vital-value" id="initiative-value">-1</span>
+            </div>
+            <div class="vital-box">
+                <span class="vital-title">Prof. Bonus</span>
+                <span class="vital-value" id="prof-bonus">+2</span>
+            </div>
+        </div>
+
+        <section class="card hp-card">
+            <h2>Hit Points</h2>
+            <div class="hp-tracker">
+                <div class="hp-numeric">
+                    <span id="current-hp">27</span> <span class="divider">/</span> <span id="max-hp">27</span> <span class="unit">HP</span>
+                </div>
+                <div class="hp-bar-container">
+                    <div id="hp-bar-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+            <div class="hp-actions">
+                <input type="number" id="hp-modifier-input" placeholder="Amount" min="1">
+                <button id="damage-btn" class="btn-damage">Take Damage</button>
+                <button id="heal-btn" class="btn-heal">Heal</button>
+            </div>
+            <div id="death-saves-section" class="death-saves hidden">
+                <h3>Death Saves</h3>
+                <div class="death-saves-grid">
+                    <span class="ds-label">Successes</span>
+                    <input type="checkbox" class="ds-success">
+                    <input type="checkbox" class="ds-success">
+                    <input type="checkbox" class="ds-success">
+
+                    <span class="ds-label">Failures</span>
+                    <input type="checkbox" class="ds-fail">
+                    <input type="checkbox" class="ds-fail">
+                    <input type="checkbox" class="ds-fail">
+                </div>
+            </div>
+        </section>
+
+        <section class="card equipped-card">
+            <div id="currently-holding-section">
+                <h3>Currently Holding</h3>
+                <div class="equipment-slots">
+        
+                    <label for="main-hand"><strong>Main Hand:</strong></label>
+                    <select id="main-hand">
+                        <option value="empty">Empty / Unarmed</option>
+                        <option value="dagger">Dagger</option>
+                        <option value="warhammer">Warhammer(1-Handed) 1d8 + 2</option>
+                        <option value="handexes">Handexe 1d6 + 2</option>
+                        <option value="battleaxe-1h">Battleaxe(1-Handed) 1d8 + 2</option>
+                        <option value="battleaxe-12">Battleaxe(2-Handed) 1d10 + 2</option>
+                    </select>
+        
+                    <br><br>
+
+                    <label for="off-hand"><strong>Off-Hand:</strong></label>
+                    <select id="off-hand">
+                        <option value="empty">Empty</option>
+                        <option value="shield">Shield</option>
+                        <option value="dagger">Dagger</option>
+                        <option value="handexes">Handexe 1d6</option>
+                    </select>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="card actions-card">
+            <div class="section-header-row" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Weapons & Spells</h2>
+                <button id="unit-toggle-btn" style="padding: 5px 10px; font-size: 0.8rem;">Switch to Meters</button>
+            </div>
+            
+            <div class="dropdown-group">
+                <h3>Weapon Attacks</h3>
+                <details>
+                    <summary>Battleaxe (Two-Handed)</summary>
+                    <div class="details-content">
+                        <p><strong>To Hit:</strong> <span class="atk-bonus">+4</span></p>
+                        <p><strong>Damage:</strong> 1d10 + 2 slashing</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Warhammer</summary>
+                    <div class="details-content">
+                        <p><strong>To Hit:</strong> <span class="atk-bonus">+4</span></p>
+                        <p><strong>Damage:</strong> 1d8 + 2 bludgeoning</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Handaxe (Thrown)</summary>
+                    <div class="details-content">
+                        <p><strong>To Hit:</strong> <span class="atk-bonus">+4</span></p>
+                        <p><strong>Damage:</strong> 1d6 + 2 slashing</p>
+                        <p><strong>Range:</strong> <span class="distance-val" data-ft="20">20 ft</span> / <span class="distance-val" data-ft="60">60 ft</span> (with disadvantage)</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="dropdown-group">
+                <h3>Cantrips (At Will)</h3>
+                <details id="sacred-flame-spell">
+                    <summary>Sacred Flame</summary>
+                    <div class="details-content">
+                        <p><strong>Save:</strong> Dexterity Save (DC <span class="spell-dc">13</span>)</p>
+                        <p><strong>Damage:</strong> 1d8 radiant damage (Target gains no benefit from cover)</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Guidance</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Action, Touch (Concentration, up to 1 min)</p>
+                        <p><strong>Effect:</strong> Target can add 1d4 to one ability check of its choice.</p>
+                    </div>
+                </details>
+                <details id="toll-the-dead-spell">
+                    <summary>Toll the Dead</summary>
+                    <div class="details-content">
+                        <p><strong>Save:</strong> Wisdom Save (DC <span class="spell-dc">13</span>)</p>
+                        <p><strong>Damage:</strong> 1d8 necrotic (1d12 if the target is missing any hit points).</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Light</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Requires touch</p>
+                        <p><strong>Effect:</strong> Touch an objet and make it glow (lights up about <span class="distance-val" data-ft="20">20 ft</span>)</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="dropdown-group">
+                <h3>Prepared Spells</h3>
+                <details>
+                    <summary>Divine Favor (Domain spell)</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl1 Spell; Bonus Action (Concentration, 1 min)</p>
+                        <p><strong>Effect:</strong> Your weapon hits deal an extra 1d4 radiant damage.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Shield of Faith (Domain spell)</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl1 Spell; Bonus Action (Concentration, 10 mins)</p>
+                        <p><strong>Effect:</strong> A shimmering field appears and grants a +2 bonus to AC for the duration.</p>
+                    </div>
+                </details>
+                 <details>
+                    <summary>Spiritual Weapon (Domain spell)</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl2 Spell; Bonus Action (1 min, no concentration)</p>
+                        <p><strong>To Hit:</strong> <span class="spell-attack">+5</span></p>
+                        <p><strong>Damage:</strong> 1d8 + <span class="wis-mod-text">3</span> force damage. Can attack again as a bonus action on later turns.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Healing Word</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl1 Spell; Bonus Action</p>
+                        <p><strong>Range:</strong> <span class="distance-val" data-ft="60">60 ft</span></p>
+                        <p><strong>Heal:</strong> 1d4 + <span class="wis-mod-text">3</span></p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Cure Wounds</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl1 Spell; Bonus Action, Touch</p>
+                        <p><strong>Heal:</strong> 1d8 + <span class="wis-mod-text">3</span></p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Bless</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl1 Spell; Bonus Action (Concentration, 1 min)</p>
+                        <p><strong>Effect:</strong> 3 allies get a 1d4 boost to attack rolls and saving throws.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Guiding Bolt</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl1 Spell; Bonus Action</p>
+                        <p><strong>To Hit:</strong> <span class="spell-attack">+5</span></p>
+                        <p><strong>Damage:</strong> 4d6 radiant damage. Next attack roll against target has advantage.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Hold Person</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl2 Spell; Bonus Action (Concentration, 1 min)</p>
+                        <p><strong>Effect:</strong> Paralyzes a humanoid on a failed Wisdom Save (DC <span class="spell-dc">13</span>).</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Sanctuary</summary>
+                    <div class="details-content">
+                        <p><strong>Action:</strong> Lvl1 Spell; Bonus Action (1 min)</p>
+                        <p><strong>Effect:</strong> Forces enemies to pass a Wisdom Save (DC <span class="spell-dc">13</span>) to attack the warded ally.</p>
+                    </div>
+                </details>
+
+                <details class="locked-spell" id="magic-weapon-spell">
+                    <summary>Magic Weapon 🔒 (Unlocks Level 5)</summary>
+                    <div class="details-content">
+                        <p><em>This spell will become available when you reach Level 5.</em></p>
+                    </div>
+                </details>
+
+                <details class="locked-spell" id="spirit-guardian-spell">
+                    <summary>Spirit Guardian 🔒 (Unlocks Level 5)</summary>
+                    <div class="details-content">
+                        <p><em>This spell will become available when you reach Level 5.</em></p>
+                    </div>
+                </details>
+
+                <details class="locked-spell" id="mass-haling-word-spell">
+                    <summary>Mass Healing Word 🔒 (Unlocks Level 5)</summary>
+                    <div class="details-content">
+                        <p><em>This spell will become available when you reach Level 5.</em></p>
+                    </div>
+                </details>
+            </div>    
+        </section>
+        
+        <section class="card spell-slots-card">
+            <h2>Spell Slots Tracker</h2>
+            <div class="slots-container">
+                <div class="slot-level">
+                    <span class="slot-label">1st Level</span>
+                    <div class="slot-checkboxes" id="slots-lvl1">
+                        <input type="checkbox" class="spell-slot">
+                        <input type="checkbox" class="spell-slot">
+                        <input type="checkbox" class="spell-slot" id="slot1-3">
+                        <input type="checkbox" class="spell-slot" id="slot1-4">
+                    </div>
+                </div>
+
+                <div class="slot-level">
+                    <span class="slot-label">2nd Level</span>
+                    <div class="slot-checkboxes" id="slots-lvl2">
+                        <input type="checkbox" class="spell-slot" id="slot2-1">
+                        <input type="checkbox" class="spell-slot" id="slot2-2">
+                        <input type="checkbox" class="spell-slot" id="slot2-3">
+                    </div>
+                </div>
+                 <div class="slot-level" id="level-3-slots-container" style="display: none;">
+                    <span class="slot-label">3rd Level</span>
+                    <div class="slot-checkboxes" id="slots-lvl3">
+                        <input type="checkbox" class="spell-slot" id="slot3-1">
+                        <input type="checkbox" class="spell-slot" id="slot3-2">
+                    </div>
+                </div>
+            </div>
+            <button id="long-rest-btn" class="btn-rest">Take Long Rest (Reset Slots)</button>
+            <button id="reset-app-btn" style="color: red;">RESET EVERYTHING</button>
+        </section>
+
+        <section class="card inventory-card">
+            <h2>Inventory</h2>
+            <div class="inventory-form">
+                <input type="text" id="new-item-name" placeholder="Item name...">
+                <button id="add-item-btn">Add Item</button>
+            </div>
+            <ul id="inventory-display-list" class="styled-list">
+                <li>Shield (Unequipped)</li>
+                <li>Chain mail</li>
+                <li>Holy Symbol</li>
+                <li>Dagger (Taken from a fallen enemy)</li>
+                <li>Explorer's Pack (Backpack, Crowbar, Tinderbox, Torches)</li>
+                <li>Mason's tools</li>
+                <li>Deck of cards</li>
+                <li>Plain clothes</li>
+                <li>50ft rope</li>
+                <li>Rank insignia (Sergeant)</li>
+                <li>Gountlets of ogre power</li>
+                <li>Dwarven brandy (8 glasses)</li>
+            </ul>
+        </section>
+
+        <section class="card inventory-card">
+            <h2>Shared Inventory</h2>
+            <div class="inventory-form">
+                <input type="text" id="shared-item-name" placeholder="Item name...">
+                <button id="add-shared-btn">Add Item</button>
+            </div>
+            <ul id="shared-inventory-display-list" class="styled-list">
+                <li>17 Platinium</li>
+                <li>119 Gold</li>
+                <li>52 Silver</li>
+                <li>120 Electrum</li>
+                <li>353 Copper</li>
+                <li>Malachite (10 GP)</li>
+                <li>3 Small Gemstones (10 GP each)</li>
+                <li>Jade peace</li>
+                <li>Potion of Psionic Fortitude</li>
+            </ul>
+        </section>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
